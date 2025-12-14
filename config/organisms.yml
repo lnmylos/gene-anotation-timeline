@@ -1,0 +1,7 @@
+organisms:
+  - name: homo_sapiens
+    tax_id: 9606
+  - name: saccharomyces_cerevisiae
+    tax_id: 559292
+  - name: escherichia_coli
+    tax_id: 562
