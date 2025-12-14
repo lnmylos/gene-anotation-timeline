@@ -25,6 +25,7 @@ using public NCBI data.
 
 Project Struture
 
+```
 gene-annotation-time/
 │
 ├── data/
@@ -49,3 +50,4 @@ gene-annotation-time/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
+```
