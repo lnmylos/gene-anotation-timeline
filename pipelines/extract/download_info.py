@@ -3,10 +3,9 @@
 from ftplib import FTP
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data" / "raw"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
-
 
 path = "gene/DATA/"
 filename = ["gene_info.gz", "gene_history.gz", "gene2go.gz", "gene2pubmed.gz"]
