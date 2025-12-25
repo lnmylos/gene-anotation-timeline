@@ -19,37 +19,41 @@ sizes = []
 for file in file_list_raw:
 
     file_name = file.split(".")[0]
-
     print(file_name)
-    print(f"{RAW_DATA_DIR}/{file_name}.gz")
-    df_raw = duckdb.query(
+
+    # Raw
+    raw_nb_lines = duckdb.query(
         f"""
-        SELECT 
-            * 
-        FROM 
-            read_csv('{RAW_DATA_DIR}/{file_name}.gz', HEADER=True, delim='\t')
+            SELECT 
+                COUNT(*) 
+            FROM read_csv('{RAW_DATA_DIR}/{file_name}.gz', HEADER=True, delim='\t')
         """
-    ).to_df()
+    ).fetchone()[0]
 
-    raw_nb_lines = int(len(df_raw))
-    raw_unique_gene_id = int(df_raw["GeneID"].nunique())
-
-    del df_raw
-
-    print(f"{INPUT_DATA_DIR}/selected_{file_name}.csv")
-    df_selected = duckdb.query(
+    raw_unique_gene_id = duckdb.query(
         f"""
-        SELECT
-            *
-        FROM
-            read_csv('{INPUT_DATA_DIR}/selected_{file_name}.csv')
+            SELECT 
+                COUNT(DISTINCT "GeneID")
+            FROM read_csv('{RAW_DATA_DIR}/{file_name}.gz', HEADER=True, delim='\t')
         """
-    ).to_df()
+    ).fetchone()[0]
 
-    selected_nb_lines = int(len(df_selected))
-    selected_unique_gene_id = int(df_selected["gene_id"].nunique())
+    # Selected
+    selected_nb_lines = duckdb.query(
+        f"""
+            SELECT 
+                COUNT(*) 
+            FROM read_csv('{INPUT_DATA_DIR}/selected_{file_name}.csv')
+        """
+    ).fetchone()[0]
 
-    del df_selected
+    selected_unique_gene_id = duckdb.query(
+        f"""
+            SELECT 
+                COUNT(DISTINCT gene_id)
+            FROM read_csv('{INPUT_DATA_DIR}/selected_{file_name}.csv')
+        """
+    ).fetchone()[0]
 
     sizes.append(
         {
@@ -64,4 +68,3 @@ for file in file_list_raw:
 df = pd.DataFrame(sizes)
 df.to_csv(f"{OUTPUT_DATA_DIR}/sizes.csv")
 print(df)
-del df
