@@ -21,8 +21,8 @@ for file in file_list_raw:
     file_name = file.split(".")[0]
     print(file_name)
 
-    # Raw
-    raw_nb_lines = duckdb.query(
+    # Raw data
+    raw_nb_lines = duckdb.query(  # type: ignore[index]
         f"""
             SELECT 
                 COUNT(*) 
@@ -30,7 +30,7 @@ for file in file_list_raw:
         """
     ).fetchone()[0]
 
-    raw_unique_gene_id = duckdb.query(
+    raw_unique_gene_id = duckdb.query(  # type: ignore[index]
         f"""
             SELECT 
                 COUNT(DISTINCT "GeneID")
@@ -38,8 +38,8 @@ for file in file_list_raw:
         """
     ).fetchone()[0]
 
-    # Selected
-    selected_nb_lines = duckdb.query(
+    # Selected data
+    selected_nb_lines = duckdb.query(  # type: ignore[index]
         f"""
             SELECT 
                 COUNT(*) 
@@ -47,7 +47,7 @@ for file in file_list_raw:
         """
     ).fetchone()[0]
 
-    selected_unique_gene_id = duckdb.query(
+    selected_unique_gene_id = duckdb.query(  # type: ignore[index]
         f"""
             SELECT 
                 COUNT(DISTINCT gene_id)
