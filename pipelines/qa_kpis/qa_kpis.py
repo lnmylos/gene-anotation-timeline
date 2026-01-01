@@ -252,3 +252,47 @@ duckdb.query(
         SELECT * FROM all_tables ORDER BY "9606" DESC
     """
 ).write_csv(f"{OUTPUT_DATA_DIR}/info_gene2go_evidences.csv")
+
+# Gene History
+duckdb.query(
+    f"""
+        SELECT
+            tax_id,
+            count(gene_id) as nb_genes,
+            count(distinct gene_id) as nb_unique_genes,
+            count(discontinued_gene_id) as nb_discontinued_gene_ids,
+            count(distinct discontinued_gene_id) as nb_unique_discontinued_gene_ids,
+            count(discontinued_symbol) as nb_discontinued_symbol,
+            count(distinct discontinued_symbol) as nb_unique_discontinued_symbol,
+            MAX(discontinue_date) as max_date,
+            MIN(discontinue_date) as min_date
+        FROM read_csv('{INPUT_DATA_DIR}/selected_gene_history.csv')
+        GROUP BY tax_id
+        ORDER BY tax_id ASC
+    """
+).write_csv(f"{OUTPUT_DATA_DIR}/info_gene_history.csv")
+
+duckdb.query(
+    f"""
+        WITH by_gene as (
+            SELECT
+                tax_id,
+                gene_id,
+                count(discontinued_gene_id) as nb_discontinued
+            FROM read_csv('{INPUT_DATA_DIR}/selected_gene_history.csv')
+            GROUP BY tax_id, gene_id
+        ),
+        aggregated as (
+            SELECT
+                tax_id,
+                min(nb_discontinued) as min_discontinued,
+                max(nb_discontinued) as max_discontinued,
+                median(nb_discontinued) as median_discontinued,
+                avg(nb_discontinued) as mean_discontinued,
+                stddev_pop(nb_discontinued) as stad_discontinued
+            FROM by_gene
+            GROUP BY tax_id
+        )
+        SELECT * FROM aggregated ORDER BY tax_id ASC
+    """
+).write_csv(f"{OUTPUT_DATA_DIR}/info_gene_history_discontinued.csv")
