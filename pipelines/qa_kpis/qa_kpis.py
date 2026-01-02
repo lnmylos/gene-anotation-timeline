@@ -18,7 +18,6 @@ sizes = []
 for file in file_list_raw:
 
     file_name = file.split(".")[0]
-    print(file_name)
 
     # Raw data
     raw_nb_lines = duckdb.query(  # type: ignore[index]
@@ -317,3 +316,16 @@ duckdb.query(
         SELECT * FROM aggregated ORDER BY tax_id, year ASC
     """
 ).write_csv(f"{OUTPUT_DATA_DIR}/info_gene_history_discontinued_by_year.csv")
+
+# Gene2PubMed
+duckdb.query(
+    f"""
+        SELECT
+            tax_id,
+            count(pubmed_id) as nb_total_publications,
+            count(distinct pubmed_id) as nb_distinct_publications
+        FROM read_csv('{INPUT_DATA_DIR}/selected_gene2pubmed.csv') 
+        GROUP BY tax_id
+        ORDER BY tax_id ASC
+    """
+).write_csv(f"{OUTPUT_DATA_DIR}/info_gene2pubmed.csv")
