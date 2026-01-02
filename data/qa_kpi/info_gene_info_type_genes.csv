@@ -1,0 +1,13 @@
+type_of_gene,9606,559292,511145
+biological-region,128261,,
+ncRNA,22498,115,107
+protein-coding,20596,6021,4290
+pseudo,17495,18,145
+snoRNA,1201,,
+unknown,1195,,
+other,844,1,2
+rRNA,781,14,22
+tRNA,658,299,86
+snRNA,168,,
+scRNA,4,,
+miscRNA,,10,

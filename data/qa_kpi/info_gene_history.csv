@@ -1,0 +1,4 @@
+tax_id,nb_genes,nb_unique_genes,nb_discontinued_gene_ids,nb_unique_discontinued_gene_ids,nb_discontinued_symbol,nb_unique_discontinued_symbol,max_date,min_date
+9606,166609,19029,166609,166609,166609,166297,2025-12-04 00:00:00,2003-08-28 00:00:00
+511145,225,1,225,225,225,224,2022-03-09 00:00:00,2003-08-06 00:00:00
+559292,517,1,517,517,517,516,2023-09-21 00:00:00,2003-08-07 00:00:00
