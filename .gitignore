@@ -5,6 +5,10 @@
 
 data/raw/*
 data/processed/*
+data/.DS_Store
+.DS_Store
+data/to_study_provisional/
+todo.md
 *.pyc
 .ipynb_checkpoints/
 .env
