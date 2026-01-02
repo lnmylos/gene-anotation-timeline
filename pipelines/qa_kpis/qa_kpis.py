@@ -296,3 +296,24 @@ duckdb.query(
         SELECT * FROM aggregated ORDER BY tax_id ASC
     """
 ).write_csv(f"{OUTPUT_DATA_DIR}/info_gene_history_discontinued.csv")
+
+duckdb.query(
+    f"""
+        WITH years as (
+            SELECT
+                tax_id,
+                date_part('year', discontinue_date::date) as year,
+                discontinued_gene_id
+            FROM read_csv('{INPUT_DATA_DIR}/selected_gene_history.csv') 
+        ), 
+        aggregated as (
+            SELECT
+                tax_id,
+                year,
+                count(discontinued_gene_id) as nb_discontinued_genes
+            FROM years
+            GROUP BY tax_id, year
+        )
+        SELECT * FROM aggregated ORDER BY tax_id, year ASC
+    """
+).write_csv(f"{OUTPUT_DATA_DIR}/info_gene_history_discontinued_by_year.csv")
