@@ -1,0 +1,188 @@
+---
+title: "Week 1 – Data Extraction and QA"
+author: "Elena Mylonas"
+date: 2026-01-02
+format: html
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+---
+
+
+## Purpose of Week 1
+
+The objective of Week 1 was to establish a **reproducible data foundation** for a research-style project exploring how biological knowledge accumulates over time.
+
+The focus was intentionally limited to:
+- data discovery
+- extraction
+- filtering
+- quality assessment (QA)
+
+No modeling or interpretation was attempted at this stage.
+
+## Data Sources
+
+All data used in Week 1 comes from **NCBI** public resources:
+
+```bash
+wget ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/gene_info.gz
+wget ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/gene_history.gz
+wget ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/gene2go.gz
+wget ftp://ftp.ncbi.nlm.nih.gov/gene/DATA/gene2pubmed.gz
+```
+
+The files were downloaded and stored verbatim in the `data/raw/` directory.
+
+## Organisms and Taxonomic Scope
+
+To keep the analysis controlled and interpretable, **one reference taxonomic identifier** was selected per organism.
+
+```{python}
+import pandas as pd
+
+pd.DataFrame({
+    "Organism": [
+        "Homo sapiens",
+        "Saccharomyces cerevisiae (S288C)",
+        "Escherichia coli (K-12 MG1655)"
+    ],
+    "NCBI Tax ID": [9606, 559292, 511145],
+    "Rationale": [
+        "Human reference genome",
+        "Canonical laboratory yeast strain",
+        "Canonical E. coli reference strain"
+    ]
+})
+```
+
+## Processed data set overview
+
+Number of lines and number of unique gene ids for each data set, before and after the tax id selection.
+```{python}
+import pandas as pd
+
+df = pd.read_csv("../data/qa_kpi/sizes.csv", index_col=0)
+df
+```
+
+## Analysis of the differents data sets
+
+### gene_info
+
+#### Description:
+```{python}
+import pandas as pd
+import plotly.express as px
+```
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene_info.csv")
+df
+```
+
+#### Type of genes frequency
+
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene_info_type_genes.csv")
+
+fig = px.bar(
+    df,
+    x="type_of_gene",
+    y=["9606", "559292", "511145"],
+    title="Type of genes by Taxon",
+    log_y=True,
+    barmode="group",
+)
+
+fig.show()
+```
+
+### gene2go
+
+#### Description
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene2go.csv")
+df
+```
+
+#### Categories
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene2go_categories.csv")
+
+df["tax_id"] = df["tax_id"].astype(str)
+
+fig = px.bar(
+    df,
+    x="category",
+    y="nb_gene_id",
+    color="tax_id",
+    title="Genes Go categories by taxon",
+    log_y=True,
+    barmode="group",
+)
+
+fig.show()
+```
+
+#### Evidences
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene2go_evidences.csv")
+
+fig = px.bar(
+    df,
+    x="evidence",
+    y=["9606", "559292", "511145"],
+    title="Evidence by Taxon",
+    log_y=True,
+    barmode="group",
+)
+
+fig.show()
+```
+
+#### Means
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene2go_means.csv")
+df
+```
+
+### gene_history
+
+#### Description
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene_history.csv")
+df
+```
+
+#### Total discontinued
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene_history_discontinued.csv")
+df
+```
+
+#### Discontinued by year
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene_history_discontinued_by_year.csv")
+df["tax_id"] = df["tax_id"].astype(str)
+fig = px.bar(
+    df,
+    x="year",
+    y="nb_discontinued_genes",
+    color="tax_id",
+    title="Discontinued Genes by Year",
+    log_y=True,
+    barmode="group",
+)
+
+fig.show()
+```
+
+### gene2pubmed
+
+#### Description
+```{python}
+df = pd.read_csv("../data/qa_kpi/info_gene2pubmed.csv")
+df
+```
