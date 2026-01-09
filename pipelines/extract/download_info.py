@@ -1,4 +1,6 @@
-"""Donwloads the latest gene info files from NCBI FTP server."""
+"""
+Donwloads the latest gene info files from NCBI FTP server.
+"""
 
 from ftplib import FTP
 from pathlib import Path
