@@ -11,7 +11,8 @@ INPUT_DATA_DIR = BASE_DIR / "data" / "processed"
 OUTPUT_DATA_DIR = BASE_DIR / "data" / "qa_kpi"
 
 file_list_raw = os.listdir(RAW_DATA_DIR)
-file_list_selected = os.listdir(f"{INPUT_DATA_DIR}")
+file_list_selected = [f for f in os.listdir(INPUT_DATA_DIR) if "selected" in f]
+
 
 ## Size and unicity
 sizes = []
