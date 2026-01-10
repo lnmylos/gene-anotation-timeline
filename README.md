@@ -5,6 +5,8 @@
 This project studies how gene functional annotation accumulates over time
 using public NCBI data.
 
+This study does not attempt to infer the true discovery date of genes, which is not directly available in public databases. Instead, it focuses on curated functional annotations and publication evidence as observable proxies for the accumulation of biological knowledge.
+
 ## Organisms
 
 - Homo sapiens
@@ -19,7 +21,13 @@ using public NCBI data.
 
 ## Data Sources
 
-- NCBI Gene
+- NCBI Gene:
+[Gene Info](https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/)
+
+  - _E.coli_
+  - _Homo sapiens_
+  - _Saccharomyces c._
+  
 - RefSeq
 - PubMed
 
@@ -31,21 +39,25 @@ gene-annotation-time/
 ├── data/
 │   ├── raw/
 │   ├── processed/
+│   ├── qa_kpi/
 │
 ├── pipelines/
 │   ├── extract/
+│   │     ├── download_info.py
+│   │     ├── query_api_eutils.py
+│   │
 │   ├── transform/
+│   │     ├── column_selection.py
+│   │
+│   ├── qa_kpis/
+│        ├── qa_kpis.py
+│
+├── docs/
 │
 ├── analysis/
 │
-├── dashboard/
-│
-├── reports/
-│
-├── notebooks/
-│
 ├── config/
-│   └── organisms.yaml
+│   └── data_description.yaml
 │
 ├── .gitignore
 ├── requirements.txt
