@@ -27,9 +27,9 @@ df = duckdb.query(
         tax_id,
         CAST(gene_id AS VARCHAR) AS gene_id,
         COUNT(*) AS nb_merged_genes,
-        MAX(date_part('year', discontinue_date)) AS yr_discontinued
+        MIN(date_part('year', discontinue_date)) AS min_yr_discontinued,
+        MAX(date_part('year', discontinue_date)) AS max_yr_discontinued
     FROM read_csv('{GENE_HISTORY}')
-    WHERE CAST(gene_id AS VARCHAR) != '-'
     GROUP BY 
         tax_id, 
         gene_id
@@ -41,7 +41,6 @@ df = duckdb.query(
         CAST(discontinued_gene_id AS VARCHAR) AS gene_id,
         1 AS was_discontinued
     FROM read_csv('{GENE_HISTORY}')
-    WHERE CAST(discontinued_gene_id AS VARCHAR) != '-'
     ),
 
     gene_pubmed AS (
@@ -60,6 +59,7 @@ df = duckdb.query(
             tax_id,
             gene_id,
             COUNT(pubmed_id) AS nb_pubmed_id,
+            MIN(yr_publication) AS min_yr_publication,
             MAX(yr_publication) AS max_yr_publication
         FROM gene_pubmed
         GROUP BY
@@ -73,9 +73,11 @@ df = duckdb.query(
         gi.type_of_gene,
         gi.yr_last_modification,
         COALESCE(df.was_discontinued, 0) AS was_discontinued,
-        mc.yr_discontinued,
+        mc.min_yr_discontinued,
+        mc.max_yr_discontinued,
         mc.nb_merged_genes,
         pm.nb_pubmed_id,
+        pm.min_yr_publication,
         pm.max_yr_publication
     FROM gene_info gi
     LEFT JOIN gene_merge_counts mc ON 
