@@ -1,0 +1,32 @@
+---
+title: "Week 2 – Descriptive Analysis"
+author: "Elena Mylonas"
+date: 2026-02-03
+format: html
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+---
+
+# Number of publication per year
+
+```{python}
+import pandas as pd
+import plotly.express as px
+```
+
+```{python}
+df = pd.read_csv("../data/analysis/total_cumulative_publication_rate.csv")
+df
+```
+```{python}
+
+fig = px.line(
+    df,
+    x="pubdate",
+    y="nb_publications"
+)
+fig.show()
+```
