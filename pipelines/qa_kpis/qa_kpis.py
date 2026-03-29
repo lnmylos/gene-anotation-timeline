@@ -208,6 +208,21 @@ duckdb.query(
     """
 ).write_csv(f"{OUTPUT_DATA_DIR}/info_gene2go_categories.csv")
 
+
+## Terms
+duckdb.query(
+    f"""
+        SELECT
+            tax_id,
+            go_term,
+            count(gene_id) as nb_gene_id,
+            count(go_term) as nb_go_term
+        FROM read_csv('{INPUT_DATA_DIR}/selected_gene2go.csv')
+        GROUP BY tax_id, go_term
+        ORDER BY go_term
+    """
+).write_csv(f"{OUTPUT_DATA_DIR}/info_gene2go_go_term.csv")
+
 ## Evidence
 duckdb.query(
     f"""
@@ -252,6 +267,7 @@ duckdb.query(
         SELECT * FROM all_tables ORDER BY "9606" DESC
     """
 ).write_csv(f"{OUTPUT_DATA_DIR}/info_gene2go_evidences.csv")
+
 
 # Gene History
 duckdb.query(
