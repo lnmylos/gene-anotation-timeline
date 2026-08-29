@@ -1,0 +1,21 @@
+parent_cluster,size,top_words,member_clusters
+0,4963,"protein, mir, human, cancer, kinase, cell, cells, microrna, gene, phosphorylation","[np.int64(8), np.int64(27), np.int64(30), np.int64(45), np.int64(46), np.int64(53), np.int64(57), np.int64(65), np.int64(66), np.int64(67), np.int64(68)]"
+3,2783,"cancer, colorectal, carcinoma, breast, pancreatic, expression, esophageal, prostate, patients, bladder","[np.int64(5), np.int64(17), np.int64(19), np.int64(33), np.int64(34), np.int64(35), np.int64(37), np.int64(38), np.int64(39)]"
+5,2189,"leukemia, cd, hla, human, cell, cells, acute, myeloid, expression, il","[np.int64(10), np.int64(11), np.int64(21), np.int64(28), np.int64(29)]"
+11,2014,"escherichia, coli, ribosomal, rna, gene, protein, operon, mutants, dna, sequence","[np.int64(75), np.int64(76), np.int64(77), np.int64(78), np.int64(79), np.int64(80), np.int64(81)]"
+2,1969,"gene, disease, mutation, patients, associated, mutations, alzheimer, parkinson, schizophrenia, polymorphism","[np.int64(12), np.int64(42), np.int64(43), np.int64(56), np.int64(59), np.int64(60), np.int64(61), np.int64(62), np.int64(63)]"
+7,1846,"hiv, virus, human, immunodeficiency, hepatitis, infection, protein, viral, cells, cd","[np.int64(3), np.int64(13)]"
+4,1308,"diabetes, thyroid, type, insulin, gene, mellitus, receptor, diabetic, patients, papillary","[np.int64(0), np.int64(41), np.int64(44)]"
+12,1153,"cerevisiae, saccharomyces, yeast, gene, protein, characterization, meiotic, mating, rad, meiosis","[np.int64(64), np.int64(69), np.int64(70), np.int64(71), np.int64(72), np.int64(73), np.int64(74)]"
+9,1040,"gene, obesity, human, deficiency, galactosidase, disease, beta, patients, mutations, mutation","[np.int64(24), np.int64(49), np.int64(50), np.int64(58)]"
+6,802,"human, placenta, sperm, placental, expression, androgen, gene, male, receptor, testicular","[np.int64(36), np.int64(40)]"
+8,642,"arthritis, rheumatoid, osteoarthritis, bone, gene, spondylitis, patients, ankylosing, mineral, association","[np.int64(20), np.int64(23), np.int64(47), np.int64(48)]"
+1,559,"muscle, amyloid, mitochondrial, dystrophy, protein, skeletal, myopathy, human, muscular, gene","[np.int64(4), np.int64(54), np.int64(55)]"
+18,514,"hemoglobin, hb, alpha, globin, beta, thalassemia, gene, replaced, gamma, new",[np.int64(18)]
+17,503,"carcinoma, nasopharyngeal, squamous, expression, cell, periodontitis, oral, periodontal, salivary, dental","[np.int64(14), np.int64(15), np.int64(16)]"
+10,472,"factor, human, complement, willebrand, thrombin, von, fibrinogen, coagulation, platelet, gene","[np.int64(1), np.int64(2), np.int64(9)]"
+15,433,"regulation, escherichia, coli, protein, expression, gene, kinase, cerevisiae, human, saccharomyces","[np.int64(6), np.int64(7)]"
+19,390,"skin, cutaneous, dermatitis, expression, human, bullosa, epidermolysis, atopic, mutation, keratinocytes","[np.int64(22), np.int64(31)]"
+13,328,"lung, cancer, cell, small, pulmonary, patients, non, adenocarcinoma, expression, egfr","[np.int64(51), np.int64(52)]"
+14,216,"cyp, cytochrome, human, pharmacokinetics, clopidogrel, polymorphism, gene, dose, genetic, polymorphisms","[np.int64(25), np.int64(32)]"
+16,194,"deafness, loss, gjb, nonsyndromic, sensorineural, gene, mutations, mutation, dfna, autosomal",[np.int64(26)]

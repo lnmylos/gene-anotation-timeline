@@ -1,0 +1,12 @@
+type_of_gene,total_genes,never_published,pct_never_published
+rRNA,781,723,92.57
+ncRNA,22498,15781,70.14
+pseudo,17495,11336,64.8
+snRNA,168,103,61.31
+snoRNA,1201,661,55.04
+unknown,1195,570,47.7
+tRNA,658,146,22.19
+other,844,116,13.74
+protein-coding,20596,1146,5.56
+scRNA,4,0,0.0
+biological-region,128261,0,0.0
