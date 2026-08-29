@@ -13,8 +13,8 @@ Pipeline:
 Outputs:
   data/processed/title_embeddings.npy (cached, reused across tuning runs)
   data/processed/titles_with_clusters.csv
-  data/processed/cluster_names.csv
-  data/processed/cluster_by_period.csv
+  data/analysis/cluster_names.csv
+  data/analysis/cluster_by_period.csv
 """
 
 import time
