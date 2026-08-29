@@ -1,0 +1,235 @@
+base_data: data/analysis/cumulative_publications_by_taxon.csv
+output_dir: docs/assets/hero_frames
+width: 1400
+height: 520
+
+frames:
+  - id: 1
+    title: "Cumulative number of publications per year"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    marker_year:
+    highlight_start:
+    highlight_end:
+
+  - id: 2
+    title: "Rediscovery of Mendel's work by Hugo de Vries, Carl Correns, Erich von Tschermak"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1900
+    highlight_end: 1900
+
+  - id: 3
+    title: "Introduction of gene, genotype and phenotype concepts by Wihelm Jonannsen"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1909
+    highlight_end: 1909
+
+  - id: 4
+    title: "Discovery of genes into the chromosomes, genetic and sex-linkage. Thomas Hunt Morgan, Alfred Sturtevant"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1910
+    highlight_end: 1915
+
+  - id: 5
+    title: "Demosntration of DNA damage induced by X-rays. Herman Muller"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1927
+    highlight_end: 1927
+
+  - id: 6
+    title: "Discovery of bacterial transformation in pneumococci. Frederick Griffith"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1928
+    highlight_end: 1928
+
+  - id: 7
+    title: "Discovering of genetic recombination. Barbara McClintock and Harriet Creighton"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1931
+    highlight_end: 1931
+
+  - id: 8
+    title: "One gene - one enzyme hypothesis. George Beadle and Edward Tatum"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1941
+    highlight_end: 1941
+
+  - id: 9
+    title: "Introduction of epigenetic term. Conrad Waddington"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1942
+    highlight_end: 1942
+
+  - id: 10
+    title: "Identification of DNA as the transforming material. Oswald Avery, Colin MacLeod and Maclyn McCarty"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1944
+    highlight_end: 1944
+
+  - id: 11
+    title: "Discovery of transposable elements. Barbara McClintock"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1948
+    highlight_end: 1948
+
+  - id: 12
+    title: "Chargaff's rules: A=T, G=C, Erwin Chargaff"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1950
+    highlight_end: 1950
+
+  - id: 13
+    title: "Confirmation of DNA as genetic material. *Alfred Hershey and Martha Chase*."
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1952
+    highlight_end: 1952
+
+  - id: 14
+    title: "Photo-51 of DNA, evidencing the helical structure. **Rosalind Franklin and Raymond Gosling**."
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1952
+    highlight_end: 1952
+
+  - id: 15
+    title: "Determination of the double helix structure of DNA. **James Watson, Francis Crick and Maurice Wilkins**"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1953
+    highlight_end: 1953
+
+  - id: 16
+    title: "First complete amino-acid sequence of a protein(insulin). *Fredrick Sanger*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1955
+    highlight_end: 1955
+
+  - id: 17
+    title: "DNA polimerase I isolation and first in vitro synthesis of DNA. Arthur Kornberg and Severo Ochoa"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1957
+    highlight_end: 1957
+
+  - id: 18
+    title: "Centrl Dogma of Biology: DNA -> RNA -> protein. *Francis Crick*. Demonstration of the semi-conservative DNA replication. *Matthew Meselson and Franklin Stahl*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1958
+    highlight_end: 1958
+
+  - id: 19
+    title: "Discovery of the messenger RNA and the Operon mode of gene regulation. *François jacob, Jacques Monod, Sydney Brenner and Matthew Meselson*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1961
+    highlight_end: 1961
+
+  - id: 20
+    title: "Genetic code deciphered. Marshall Nirenberg, Har Gobind Khorana, Robert Holley and philip Leder"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1966
+    highlight_end: 1966
+
+  - id: 21
+    title: "Discovery of restriction enzymes. *Hamilton Smith, Daniel Nathans and Werner Arber*. Discovery of the reverse transcriptase and reversion of the central dogma. *Howard Temin, David Baltomre and Satoshi Mizutani*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1970
+    highlight_end: 1970
+
+  - id: 22
+    title: "First recombinant DNA molecules and cloning in bacteria. *Paul Berg, Stanley Cohen and Herbert Boyer*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    marker_year:
+    highlight_start: 1972
+    highlight_end: 1973
+
+  - id: 23
+    title: "Discovery of retorviral oncogenes (_src_) originated from normal cellular genes. *J. Michael Bishop, Harold Varmus, Dominique Stehelin and Peter Vogt*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1976
+    highlight_end: 1976
+
+  - id: 24
+    title: "Development od DNA sequencing methods. *Frederick Sanger. Allan Maxam and Walter Gilbert*. First complete DNA genome sequenced, bacteriophage φX174. *Fredrick Snger et all*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1977
+    highlight_end: 1977
+
+  - id: 25
+    title: "First recombinant human insulin produced (FDA approved in 1982). *Genetech*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1978
+    highlight_end: 1982
+
+  - id: 26
+    title: "Development of the polymerase chain reaction. *Kary Mullis*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1983
+    highlight_end: 1983
+
+  - id: 27
+    title: "Launch of the Human Genome Project."
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1990
+    highlight_end: 1990
+
+  - id: 28
+    title: "First complete genome of a living organism (_Haemophilus influenza_). Craig Venter, Hamilton Smith and the TIGR team"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1995
+    highlight_end: 1995
+
+  - id: 29
+    title: "First complete genome of an eukryotic organism (_Saccharomyces cerevisiae_)"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1996
+    highlight_end: 1996
+
+  - id: 30
+    title: "Announcement of the first cloned mammal, Dolly the sheep. *Ian Wilmut, Keith Campbell*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1997
+    highlight_end: 1997
+
+  - id: 31
+    title: "Discovery of theinterference RNA (iRNA). *Andrew Fire and Craig Mello* . First complete genome of a multicelular organism (_C. elegans_)"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1998
+    highlight_end: 1998
+
+  - id: 32
+    title: "First draft of the human genome sequece. *Human genome project*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 2001
+    highlight_end: 2001
+
+  - id: 33
+    title: "Completion of the Human Genome Project 99% of the euchromatic genome."
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 1990
+    highlight_end: 2003
+
+  - id: 34
+    title: "First commercial Next-generation (massive parallel) sequencing platform 454."
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 2005
+    highlight_end: 2005
+
+  - id: 35
+    title: "Induction of pluripotency from adult mouse cells (iPSCs). *Shinya Yamanaka and Kazutoshi Takahashi*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 2006
+    highlight_end: 2006
+
+  - id: 36
+    title: "Genome editing: CRISPR-Cas9 development. *Martin Jinek, Krzysztof Chylinski, Jennifer Doudna, Emmanuelle Charpentier, etc al."
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 2012
+    highlight_end: 2012
+
+  - id: 37
+    title: "First truly complete, gapless human genome. *Telomere-to-Telomere Consortium*"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 2022
+    highlight_end: 2022
+
+  - id: 38
+    title: "First ever approved CRIPR-based gene-editing therapy for sickle cell disease and beta-thalassemia"
+    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    highlight_start: 2023
+    highlight_end: 2023

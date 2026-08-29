@@ -1,13 +1,13 @@
+"""Publication spam"""
+
 from pathlib import Path
 import duckdb
-
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_INPUT = BASE_DIR / "data" / "processed" / "gene_timeline.csv"
 OUTPUT_FOLDER = BASE_DIR / "data" / "analysis"
 
-duckdb.query(
-    f"""
+duckdb.query(f"""
         select
             tax_id,
             gene_id,
@@ -22,11 +22,9 @@ duckdb.query(
         order by
             tax_id,
             (max_yr_publication - min_yr_publication) desc
-    """
-).write_csv(f"{OUTPUT_FOLDER}/years_of_publication.csv")
+    """).write_csv(f"{OUTPUT_FOLDER}/years_of_publication.csv")
 
-duckdb.query(
-    f"""
+duckdb.query(f"""
         select
             tax_id,
             gene_id,
@@ -42,5 +40,4 @@ duckdb.query(
         order by
             tax_id,
             (max_yr_publication - min_yr_publication) desc
-    """
-).write_csv(f"{OUTPUT_FOLDER}/years_of_publication_protein_coding.csv")
+    """).write_csv(f"{OUTPUT_FOLDER}/years_of_publication_protein_coding.csv")
