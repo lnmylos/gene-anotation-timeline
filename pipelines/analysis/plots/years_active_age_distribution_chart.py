@@ -8,11 +8,22 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from chart_style import INK, LAYOUT
+from chart_style import (
+    SITE_FONT,
+    SITE_GRID,
+    SITE_INK,
+    SITE_LAYOUT,
+    SITE_PURPLE_DEEP,
+    gene_type_colors,
+)
+
+from chart_style import CHART_WIDTH, FONT_BASE, FONT_PANEL, FONT_TICK, FONT_TITLE
 
 BASE_DIR = Path(__file__).resolve().parents[3]
 DATA_PATH = BASE_DIR / "data/analysis/years_of_publication.csv"
-OUTPUT_PATH = BASE_DIR / "docs/assets/charts/years_active_age_distribution.png"
+OUTPUT_PATH1 = BASE_DIR / "docs/assets/charts/years_active_age_distribution.png"
+OUTPUT_PATH2 = BASE_DIR / "docs/assets/charts/years_active_age_distribution.svg"
+
 
 GENE_TYPES = ["protein-coding", "pseudo", "tRNA", "rRNA", "ncRNA", "snRNA", "snoRNA"]
 N_COLS = 4
@@ -29,6 +40,8 @@ def make_fig():
         subplot_titles=GENE_TYPES,
         vertical_spacing=0.18,
         horizontal_spacing=0.05,
+        x_title="number of years",
+        y_title="percentage of publications",
     )
 
     x_min = dff["diff_years"].min()
@@ -45,50 +58,49 @@ def make_fig():
                 histfunc="sum",
                 histnorm="percent",
                 xbins=dict(start=x_min, end=x_max, size=2),
-                marker_color=INK,
+                marker_color=gene_type_colors(gtype)[0],
                 showlegend=False,
             ),
             row=row,
             col=col,
         )
         fig.update_xaxes(range=[x_min, x_max], row=row, col=col)
-        fig.update_yaxes(title="% of citations" if col == 1 else None, row=row, col=col)
+        fig.update_yaxes(row=row, col=col)
 
     fig.update_layout(
-        paper_bgcolor=LAYOUT["paper_bgcolor"],
-        plot_bgcolor=LAYOUT["plot_bgcolor"],
-        width=1400,
-        height=220 * N_ROWS,
+        paper_bgcolor=SITE_LAYOUT["paper_bgcolor"],
+        plot_bgcolor=SITE_LAYOUT["plot_bgcolor"],
+        width=CHART_WIDTH,
+        height=200 * N_ROWS,
         title=dict(
             text="Publication activity by gene age, across gene types",
-            font=dict(family="Federo, Georgia, serif", size=16, color="#1F2937"),
-            x=0.0,
-            xanchor="left",
+            font=dict(family=SITE_FONT, size=FONT_TITLE, color=SITE_PURPLE_DEEP),
+            x=0.5,
+            xanchor="center",
         ),
-        font=dict(family="Federo, Georgia, serif", color="#1F2937", size=11),
+        font=dict(family=SITE_FONT, color=SITE_INK, size=FONT_BASE),
     )
     fig.update_xaxes(
-        gridcolor="#F3F4F6",
-        linecolor="#E5E7EB",
-        tickfont=dict(size=10, color="#9CA3AF"),
+        gridcolor=SITE_GRID,
+        linecolor=SITE_GRID,
+        tickfont=dict(size=FONT_TICK, color=SITE_INK),
     )
     fig.update_yaxes(
-        gridcolor="#F3F4F6",
-        linecolor="#E5E7EB",
-        tickfont=dict(size=10, color="#9CA3AF"),
+        gridcolor=SITE_GRID,
+        linecolor=SITE_GRID,
+        tickfont=dict(size=FONT_TICK, color=SITE_INK),
     )
-    fig.update_annotations(
-        font=dict(family="Federo, Georgia, serif", size=12, color="#1F2937")
-    )
+    fig.update_annotations(font=dict(family=SITE_FONT, size=FONT_PANEL, color=SITE_INK))
 
     return fig
 
 
 def main():
     fig = make_fig()
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    fig.write_image(OUTPUT_PATH)
-    print(f"wrote {OUTPUT_PATH}")
+    # OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    fig.write_image(OUTPUT_PATH1, scale=2)
+    fig.write_image(OUTPUT_PATH2)
+    print(f"wrote {OUTPUT_PATH1}")
 
 
 if __name__ == "__main__":

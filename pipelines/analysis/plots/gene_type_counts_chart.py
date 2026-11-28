@@ -8,14 +8,22 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from chart_style import INK, LAYOUT
+from chart_style import (
+    SITE_FONT,
+    SITE_GRID,
+    SITE_INK,
+    SITE_LAYOUT,
+    SITE_PURPLE_DEEP,
+    gene_type_colors,
+)
+
+from chart_style import CHART_WIDTH, FONT_BASE, FONT_PANEL, FONT_TICK, FONT_TITLE
 
 BASE_DIR = Path(__file__).resolve().parents[3]
 DATA_PATH = BASE_DIR / "data/analysis/published_genes_yr_by_type.csv"
-OUTPUT_PATH = BASE_DIR / "docs/assets/charts/gene_type_counts.png"
+OUTPUT_PATH1 = BASE_DIR / "docs/assets/charts/gene_type_counts.png"
+OUTPUT_PATH2 = BASE_DIR / "docs/assets/charts/gene_type_counts.svg"
 
-COLOR_MAIN = INK
-FILL_COLOR = "rgba(31, 41, 55, 0.10)"
 N_COLS = 4
 
 PANELS = [
@@ -53,20 +61,23 @@ def make_fig():
         subplot_titles=PANELS,
         vertical_spacing=0.16,
         horizontal_spacing=0.05,
+        x_title="year",
+        y_title="nb of genes",
     )
 
     for i, gene_type in enumerate(PANELS):
         row, col = i // N_COLS + 1, i % N_COLS + 1
         series = yearly_series(dff, gene_type, year_min, year_max)
+        line_color, fill_color = gene_type_colors(gene_type)
 
         fig.add_trace(
             go.Scatter(
                 x=series.index,
                 y=series.values,
                 mode="lines",
-                line=dict(color=COLOR_MAIN, width=2),
+                line=dict(color=line_color, width=2),
                 fill="tozeroy",
-                fillcolor=FILL_COLOR,
+                fillcolor=fill_color,
                 showlegend=False,
                 hovertemplate="%{x}: %{y}<extra></extra>",
             ),
@@ -76,40 +87,40 @@ def make_fig():
         fig.update_xaxes(range=[year_min, year_max], row=row, col=col)
 
     fig.update_layout(
-        paper_bgcolor=LAYOUT["paper_bgcolor"],
-        plot_bgcolor=LAYOUT["plot_bgcolor"],
-        font=LAYOUT["font"],
-        width=1400,
-        height=280 * n_rows,
+        paper_bgcolor=SITE_LAYOUT["paper_bgcolor"],
+        plot_bgcolor=SITE_LAYOUT["plot_bgcolor"],
+        font=SITE_LAYOUT["font"],
+        width=CHART_WIDTH,
+        height=210 * n_rows,
         title=dict(
-            text="Cumulative genes published, by gene type",
-            font=dict(family="Federo, Georgia, serif", size=16, color="#1F2937"),
-            x=0.0,
+            text="New genes entering the literature by type",
+            font=dict(family=SITE_FONT, size=FONT_TITLE, color=SITE_PURPLE_DEEP),
+            x=0.33,
             xanchor="left",
         ),
+        # margin=dict(l=24, r=24, t=60, b=20),
     )
     fig.update_xaxes(
-        gridcolor="#F3F4F6",
-        linecolor="#E5E7EB",
-        tickfont=dict(size=10, color="#9CA3AF"),
+        gridcolor=SITE_GRID,
+        linecolor=SITE_GRID,
+        tickfont=dict(size=FONT_TICK, color=SITE_INK),
     )
     fig.update_yaxes(
-        gridcolor="#F3F4F6",
-        linecolor="#E5E7EB",
-        tickfont=dict(size=10, color="#9CA3AF"),
+        gridcolor=SITE_GRID,
+        linecolor=SITE_GRID,
+        tickfont=dict(size=FONT_TICK, color=SITE_INK),
     )
-    fig.update_annotations(
-        font=dict(family="Federo, Georgia, serif", size=12, color="#1F2937")
-    )
+    fig.update_annotations(font=dict(family=SITE_FONT, size=FONT_PANEL, color=SITE_INK))
 
     return fig
 
 
 def main():
     fig = make_fig()
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    fig.write_image(OUTPUT_PATH)
-    print(f"wrote {OUTPUT_PATH}")
+    # OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    fig.write_image(OUTPUT_PATH1, scale=2)
+    fig.write_image(OUTPUT_PATH2)
+    print(f"wrote {OUTPUT_PATH1}")
 
 
 if __name__ == "__main__":

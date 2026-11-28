@@ -8,12 +8,26 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from chart_style import INK, LAYOUT
+from chart_style import (
+    SITE_FONT,
+    SITE_GRID,
+    SITE_INK,
+    SITE_LAYOUT,
+    SITE_OLIVE,
+    SITE_PURPLE,
+    SITE_PURPLE_DEEP,
+    SITE_TEAL,
+    SITE_YELLOW_DEEP,
+    SITE_YELLOW_PALE,
+    hex_to_rgba,
+)
 
 BASE_DIR = Path(__file__).resolve().parents[3]
 CLUSTER_BY_PERIOD_PATH = BASE_DIR / "data/analysis/cluster_by_period.csv"
 CLUSTER_NAMES_PATH = BASE_DIR / "data/analysis/parent_cluster_names.csv"
-OUTPUT_PATH = BASE_DIR / "docs/assets/charts/topic_clusters.png"
+OUTPUT_PATH1 = BASE_DIR / "docs/assets/charts/topic_clusters.png"
+OUTPUT_PATH2 = BASE_DIR / "docs/assets/charts/topic_clusters.svg"
+
 
 PERIOD_ORDER = [
     "1970s",
@@ -28,8 +42,11 @@ PERIOD_ORDER = [
 
 TICK_SUBSET = ["1970s", "1990s", "2010-2014", "2020-2024"]
 
+# Panels whose largest share is below this (as a fraction) use a y tick format with one decimal
+SMALL_RANGE_MAX = 0.03
+
 CATEGORY_NAMES = {
-    0: "Cancer mechanisms & molecular techniques",
+    0: "Cell signaling, kinases, microRNAs & cancer",
     1: "Muscle, mitochondrial & amyloid disorders",
     2: "Neurodegenerative & psychiatric genetics",
     3: "Solid tumor oncology",
@@ -51,8 +68,15 @@ CATEGORY_NAMES = {
     19: "Skin & dermatological disease",
 }
 
-COLOR_MAIN = INK
-FILL_COLOR = "rgba(31, 41, 55, 0.10)"
+# One color per row of panels
+ORCHID = "#B04DB0"
+ROW_COLORS = [
+    (SITE_PURPLE, hex_to_rgba(SITE_PURPLE, 0.15)),
+    (SITE_TEAL, hex_to_rgba(SITE_TEAL, 0.15)),
+    (SITE_OLIVE, hex_to_rgba(SITE_OLIVE, 0.2)),
+    (SITE_YELLOW_DEEP, hex_to_rgba(SITE_YELLOW_PALE, 0.8)),
+    (ORCHID, hex_to_rgba(ORCHID, 0.15)),
+]
 N_COLS = 4
 N_ROWS = -(-len(CATEGORY_NAMES) // N_COLS)
 
@@ -75,7 +99,7 @@ def make_fig():
         cols=N_COLS,
         subplot_titles=[CATEGORY_NAMES[c] for c in ordered_clusters],
         vertical_spacing=0.08,
-        horizontal_spacing=0.04,
+        horizontal_spacing=0.07,
     )
 
     for i, cluster_id in enumerate(ordered_clusters):
@@ -83,15 +107,16 @@ def make_fig():
         col = i % N_COLS + 1
 
         sub = cbp[cbp["parent_cluster"] == cluster_id].sort_values("period")
+        line_color, fill_color = ROW_COLORS[(row - 1) % len(ROW_COLORS)]
 
         fig.add_trace(
             go.Scatter(
                 x=sub["period"],
                 y=sub["pct"],
                 mode="lines+markers",
-                line=dict(color=COLOR_MAIN, width=2.5),
+                line=dict(color=line_color, width=2.5),
                 fill="tozeroy",
-                fillcolor=FILL_COLOR,
+                fillcolor=fill_color,
                 showlegend=False,
                 hovertemplate="%{x}: %{y:.1%}<extra></extra>",
             ),
@@ -99,7 +124,17 @@ def make_fig():
             col=col,
         )
 
-        fig.update_yaxes(showticklabels=(col == 1), row=row, col=col)
+        # Small-range panels (max below 3%) get one decimal.
+        y_tickformat = ".1%" if sub["pct"].max() < SMALL_RANGE_MAX else ".0%"
+
+        # fig.update_yaxes(showticklabels=(col == 1), row=row, col=col)
+        fig.update_yaxes(
+            showticklabels=True,
+            tickformat=y_tickformat,
+            rangemode="tozero",
+            row=row,
+            col=col,
+        )
         fig.update_xaxes(
             showticklabels=(row == N_ROWS),
             tickangle=0,
@@ -109,42 +144,42 @@ def make_fig():
         )
 
     fig.update_layout(
-        paper_bgcolor=LAYOUT["paper_bgcolor"],
-        plot_bgcolor=LAYOUT["plot_bgcolor"],
+        paper_bgcolor=SITE_LAYOUT["paper_bgcolor"],
+        plot_bgcolor=SITE_LAYOUT["plot_bgcolor"],
         width=1400,
         height=220 * N_ROWS,
         showlegend=False,
         title=dict(
-            text="What human gene research has talked about, 1970–2024",
-            font=dict(family="Federo, Georgia, serif", size=16, color="#1F2937"),
+            text="What human gene research has talked about, 1970-2024",
+            font=dict(family=SITE_FONT, size=18, color=SITE_PURPLE_DEEP),
             x=0.0,
             xanchor="left",
+            pad=dict(l=8),
         ),
-        font=dict(family="Federo, Georgia, serif", color="#1F2937", size=11),
+        font=dict(family=SITE_FONT, color=SITE_INK, size=11),
         margin=dict(t=80, l=40, r=20, b=40),
     )
     fig.update_xaxes(
-        gridcolor="#F3F4F6",
-        linecolor="#E5E7EB",
-        tickfont=dict(size=10, color="#9CA3AF"),
+        gridcolor=SITE_GRID,
+        linecolor=SITE_GRID,
+        tickfont=dict(size=10, color=SITE_INK),
     )
     fig.update_yaxes(
-        gridcolor="#F3F4F6",
-        linecolor="#E5E7EB",
-        tickfont=dict(size=10, color="#9CA3AF"),
+        gridcolor=SITE_GRID,
+        linecolor=SITE_GRID,
+        tickfont=dict(size=10, color=SITE_INK),
     )
-    fig.update_annotations(
-        font=dict(family="Federo, Georgia, serif", size=11, color="#1F2937")
-    )
+    fig.update_annotations(font=dict(family=SITE_FONT, size=12, color=SITE_INK))
 
     return fig
 
 
 def main():
     fig = make_fig()
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    fig.write_image(OUTPUT_PATH)
-    print(f"wrote {OUTPUT_PATH}")
+    # OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    fig.write_image(OUTPUT_PATH1, scale=2)
+    fig.write_image(OUTPUT_PATH2)
+    print(f"wrote {OUTPUT_PATH1}")
 
 
 if __name__ == "__main__":
