@@ -1,5 +1,7 @@
 # Gene annotation timeline
 
+> 🚧 **Work in progress:** the article is published. But stronger quality checks and tests are coming to the code.
+
 ## Objective
 
 For this work, we use public metadata from NCBI to follow where gene research attention has gone: how publications accumulated, when genes first appeared in the literature, how concentrated research is, and what it has talked about.
