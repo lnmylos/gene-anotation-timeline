@@ -37,9 +37,6 @@ N_COLS = 4
 N_ROWS = -(-len(PERIOD_ORDER) // N_COLS)
 
 
-# olive (rare) -> teal -> deep purple (frequent). Lightness falls steadily, so
-# the scale stays ordered. Pale yellow, used in the heatmap, is unreadable as
-# text on the lilac background, hence olive for the low end.
 CMAP = LinearSegmentedColormap.from_list(
     "triadic_freq", [SITE_OLIVE, SITE_TEAL, SITE_PURPLE_DEEP]
 )
@@ -84,7 +81,13 @@ def make_fig():
         ).generate_from_frequencies(freqs)
 
         ax.imshow(wc, interpolation="bilinear")
-        ax.set_title(period, fontproperties=font_prop, fontsize=24, color=SITE_PURPLE_DEEP, pad=12)
+        ax.set_title(
+            period,
+            fontproperties=font_prop,
+            fontsize=24,
+            color=SITE_PURPLE_DEEP,
+            pad=12,
+        )
         ax.axis("off")
 
     for i in range(len(PERIOD_ORDER), N_ROWS * N_COLS):
